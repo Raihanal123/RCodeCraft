@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raihan Alfiansyah | Portfolio</title>
+
+  <!--
+    STRUKTUR FILE:
+    portfolio/
+    ├── index.html
+    └── assets/
+        ├── logo-rcodecraft.png
+        ├── profile-raihan.jpg
+        └── bg-crystal.png
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020711;
+      --panel: rgba(5, 15, 38, .72);
+      --panel2: rgba(6, 20, 52, .78);
+      --line: rgba(101, 189, 255, .28);
+      --line2: rgba(101, 189, 255, .55);
+      --text: #f4f9ff;
+      --muted: #a9bad4;
+      --blue: #168cff;
+      --blue2: #62d3ff;
+      --max: 1120px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(2,7,17,.28), rgba(2,7,17,.94)),
+        url("assets/bg-crystal.png") center top / cover fixed no-repeat,
+        #020711;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--blue), var(--blue2), #fff);
+      box-shadow: 0 0 14px rgba(98,211,255,.8);
+      z-index: 1000;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 36px));
+      margin: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(var(--max), calc(100% - 28px));
+      z-index: 100;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(3, 12, 30, .78);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 25px rgba(0,132,255,.16);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(98,211,255,.7));
+    }
+
+    .brand h3 { font-size: 18px; line-height: 1; }
+    .brand p { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: #dceeff;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(22,140,255,.18);
+      color: #fff;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(4, 18, 45, .8);
+      color: white;
+      font-size: 22px;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 0 60px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-box {
+      width: 100%;
+      border: 1px solid rgba(101,189,255,.2);
+      border-radius: 30px;
+      padding: 70px 24px;
+      background: linear-gradient(180deg, rgba(3,13,35,.62), rgba(2,7,17,.34));
+      box-shadow: inset 0 0 60px rgba(0,132,255,.08), 0 0 34px rgba(0,132,255,.14);
+    }
+
+    .name-pill {
+      display: inline-flex;
+      padding: 10px 20px;
+      border: 1px solid var(--line2);
+      border-radius: 12px;
+      color: #ddf4ff;
+      background: rgba(2,15,40,.8);
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(58px, 13vw, 140px);
+      line-height: .85;
+      letter-spacing: -6px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff, #a8e5ff 35%, #168cff 62%, #fff 86%);
+      -webkit-background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(98,211,255,.45));
+    }
+
+    .hero-meta {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #dceeff;
+    }
+
+    .hero-meta span::before {
+      content: "▶";
+      color: var(--blue2);
+      margin-right: 7px;
+      font-size: 11px;
+    }
+
+    .hero-actions {
+      margin-top: 42px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid rgba(118,206,255,.45);
+      border-radius: 15px;
+      padding: 15px 24px;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(0,100,255,.85), rgba(98,211,255,.25));
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(0,132,255,.35); }
+    .btn.ghost { background: rgba(5,18,45,.62); }
+
+    .panel {
+      border: 1px solid rgba(101,189,255,.22);
+      border-radius: 30px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 30px rgba(0,132,255,.12);
+      overflow: hidden;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      gap: 30px;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 13px;
+      border: 1px solid var(--line2);
+      border-radius: 10px;
+      color: var(--blue2);
+      background: rgba(0,118,255,.12);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 18px;
+    }
+
+    .skills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .skill {
+      padding: 8px 12px;
+      border: 1px solid rgba(101,189,255,.22);
+      border-radius: 999px;
+      background: rgba(0,118,255,.13);
+      color: #def4ff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .profile-frame {
+      border: 1px solid rgba(101,189,255,.45);
+      border-radius: 24px;
+      padding: 9px;
+      background: linear-gradient(135deg, rgba(98,211,255,.22), rgba(255,255,255,.04));
+      box-shadow: 0 0 25px rgba(0,132,255,.22);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 17px 10px;
+      text-align: center;
+      border: 1px solid rgba(101,189,255,.2);
+      border-radius: 18px;
+      background: rgba(5,18,45,.6);
+    }
+
+    .stat h3 { font-size: 26px; }
+    .stat p { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .project-slider-wrap {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(101,189,255,.22);
+      border-radius: 28px;
+      background: rgba(5,15,38,.62);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .project-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .project-track::-webkit-scrollbar { display: none; }
+
+    .project-card {
+      flex: 0 0 calc((100% - 36px) / 3);
+      min-height: 340px;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(101,189,255,.25);
+      background: #06142f;
+    }
+
+    .project-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 30%, rgba(0,0,0,.82)),
+        radial-gradient(circle at 70% 20%, rgba(98,211,255,.25), transparent 25%),
+        linear-gradient(135deg, #08275d, #020711);
+    }
+
+    .p2 .project-bg { background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.82)), repeating-linear-gradient(135deg, rgba(98,211,255,.16) 0 2px, transparent 2px 28px), #06142f; }
+    .p3 .project-bg { background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.82)), radial-gradient(circle at 45% 38%, rgba(22,140,255,.34), transparent 28%), #06142f; }
+    .p4 .project-bg { background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.82)), linear-gradient(90deg, transparent 42%, rgba(98,211,255,.22), transparent 58%), #06142f; }
+    .p5 .project-bg { background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.82)), radial-gradient(circle at 80% 15%, rgba(255,255,255,.18), transparent 18%), linear-gradient(135deg, #0a1b3e, #020711); }
+
+    .project-info {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px;
+    }
+
+    .project-info small { color: var(--blue2); font-weight: 800; letter-spacing: 1px; }
+    .project-info h3 { margin-top: 8px; font-size: 22px; }
+    .project-info p { margin-top: 8px; color: var(--muted); line-height: 1.6; font-size: 14px; }
+
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .slide-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--line2);
+      background: rgba(0,118,255,.16);
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .slide-btn:hover { background: rgba(0,118,255,.34); }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.25);
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--blue);
+      box-shadow: 0 0 10px rgba(22,140,255,.8);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 28px;
+      padding: 40px;
+    }
+
+    .contact-list { display: grid; gap: 12px; margin-top: 22px; color: var(--muted); }
+
+    .form { display: grid; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(101,189,255,.25);
+      background: rgba(4,14,35,.78);
+      color: white;
+      border-radius: 15px;
+      padding: 15px 17px;
+      font: inherit;
+      outline: none;
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--line2); box-shadow: 0 0 18px rgba(0,132,255,.18); }
+
+    footer { text-align: center; color: var(--muted); padding: 28px 0 42px; font-size: 13px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: .65s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      body { background-attachment: scroll; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; padding: 26px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .project-card { flex-basis: calc((100% - 18px) / 2); }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 24px, var(--max)); }
+      section { padding: 100px 0 45px; min-height: auto; }
+      .hero { min-height: 100vh; }
+      .hero-box { padding: 54px 18px; }
+      .hero h1 { letter-spacing: -3px; }
+      .hero-meta { gap: 10px; font-size: 13px; }
+
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(3,12,30,.95);
+        backdrop-filter: blur(14px);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { text-align: center; }
+
+      .brand img { width: 40px; height: 40px; }
+      .brand h3 { font-size: 16px; }
+      .brand p { display: none; }
+
+      .project-card { flex-basis: 100%; min-height: 320px; }
+      .project-slider-wrap { padding: 14px; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .title { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- INTRO VIDEO -->
+  <div id="intro" style="position:fixed;inset:0;z-index:2000;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+    <video id="introVideo" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;">
+      <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <button id="skipIntro" style="position:absolute;bottom:40px;padding:10px 20px;border-radius:999px;border:1px solid #fff;background:rgba(0,0,0,.5);color:#fff;cursor:pointer;">Skip</button>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <img src="assets/logo-rcodecraft.png" alt="Logo RCodeCraft">
+        <div>
+          <h3>RCodeCraft</h3>
+          <p>Build Web and Design</p>
+        </div>
+      </a>
+
+      <button class="menu-btn" id="menuBtn">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#project">My Project</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-box reveal">
+          <div class="name-pill">RAIHAN ALFIANSYAH</div>
+          <h1>RCodeCraft</h1>
+          <div class="hero-meta">
+            <span>Web Developer</span>
+            <span>UI Designer</span>
+            <span>Creative Student</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="#about">MASUK ↓</a>
+            <a class="btn ghost" href="#project">LIHAT PROJECT</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container panel reveal">
+        <div class="about-grid">
+          <div>
+            <span class="eyebrow">ABOUT ME ›</span>
+            <h2 class="title">About Me</h2>
+            <p class="lead">Halo! Saya Raihan Alfiansyah, seorang pelajar yang tertarik pada web development, UI design, dan visual branding. Saya suka membuat tampilan digital yang modern, rapi, responsif, dan punya karakter visual kuat.</p>
+
+            <div class="skills">
+              <span class="skill">HTML</span>
+              <span class="skill">CSS</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">UI Design</span>
+              <span class="skill">Branding</span>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><h3>3+</h3><p>Tahun Pengalaman</p></div>
+              <div class="stat"><h3>12+</h3><p>Project Selesai</p></div>
+              <div class="stat"><h3>5+</h3><p>Skill Utama</p></div>
+              <div class="stat"><h3>10+</h3><p>Desain Dibuat</p></div>
+            </div>
+          </div>
+
+          <div class="profile-frame">
+            <img src="assets/profile-raihan.png" alt="Foto Raihan Alfiansyah">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">MY PROJECT ›</span>
+            <h2 class="title">My Projects</h2>
+            <p class="lead">Slide project ke samping untuk melihat semua karya.</p>
+          </div>
+        </div>
+
+        <div class="project-slider-wrap reveal">
+          <div class="project-track" id="projectTrack">
+            <article class="project-card p1">
+              <div class="project-bg"></div>
+              <div class="project-info">
+                <small>WEB DESIGN</small>
+                <h3>Portfolio Website</h3>
+                <p>Website personal dark futuristic dengan tampilan glassmorphism.</p>
+              </div>
+            </article>
+
+            <article class="project-card p2">
+              <div class="project-bg"></div>
+              <div class="project-info">
+                <small>CRUD SYSTEM</small>
+                <h3>Website Data Alumni</h3>
+                <p>Sistem CRUD data alumni dengan hak akses user dan admin.</p>
+              </div>
+            </article>
+
+            <article class="project-card p3">
+              <div class="project-bg"></div>
+              <div class="project-info">
+                <small>UI/UX DESIGN</small>
+                <h3>Learning App UI</h3>
+                <p>Desain aplikasi pembelajaran modern dengan alur yang clean.</p>
+              </div>
+            </article>
+
+            <article class="project-card p4">
+              <div class="project-bg"></div>
+              <div class="project-info">
+                <small>VISUAL DESIGN</small>
+                <h3>Design Jersey</h3>
+                <p>Desain jersey crystal blue dengan sentuhan motif mega mendung.</p>
+              </div>
+            </article>
+
+            <article class="project-card p5">
+              <div class="project-bg"></div>
+              <div class="project-info">
+                <small>LANDING PAGE</small>
+                <h3>Business Landing Page</h3>
+                <p>Halaman promosi bisnis dengan CTA, section layanan, dan kontak.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="slider-controls">
+            <button class="slide-btn" id="prevProject">‹</button>
+            <button class="slide-btn" id="nextProject">›</button>
+          </div>
+          <div class="dots" id="projectDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container panel reveal">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">CONTACT ›</span>
+            <h2 class="title">Contact Me</h2>
+            <p class="lead">Punya project menarik? Mari kerja sama dan wujudkan ide digital menjadi nyata.</p>
+            <div class="contact-list">
+              <p>✉ rcodecraft1@gmail.com</p>
+              <p>☎ +62 812-3456-7890</p>
+              <p>⌖ Indonesia</p>
+            </div>
+
+            <!-- SOCIAL BUTTONS -->
+            <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+              <a href="#" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D366;color:white;font-weight:bold;">WA</a>
+              <a href="#" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#E4405F;color:white;font-weight:bold;">IG</a>
+              <a href="mailto:rcodecraft1@gmail.com" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0072ff;color:white;font-weight:bold;">@</a>
+            </div>
+          </div>
+
+          <form class="form" id="contactForm">
+            <div class="form-row">
+              <input type="text" placeholder="Nama Anda" required>
+              <input type="email" placeholder="Email Anda" required>
+            </div>
+            <textarea placeholder="Tulis pesan Anda..." required></textarea>
+            <button class="btn" type="submit">Kirim Pesan ✈</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 RCodeCraft. All rights reserved.</footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const projectTrack = document.getElementById('projectTrack');
+    const prevProject = document.getElementById('prevProject');
+    const nextProject = document.getElementById('nextProject');
+    const projectDots = document.getElementById('projectDots');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.style.width = (window.scrollY / maxScroll) * 100 + '%';
+
+      let current = '';
+      document.querySelectorAll('section[id]').forEach(section => {
+        if (window.scrollY >= section.offsetTop - 170) current = section.id;
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: .14 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    function getSlideWidth() {
+      const card = projectCards[0];
+      const gap = 18;
+      return card.offsetWidth + gap;
+    }
+
+    function createDots() {
+      projectDots.innerHTML = '';
+      projectCards.forEach((_, index) => {
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (index === 0 ? ' active' : '');
+        dot.addEventListener('click', () => {
+          projectTrack.scrollTo({ left: index * getSlideWidth(), behavior: 'smooth' });
+        });
+        projectDots.appendChild(dot);
+      });
+    }
+
+    function updateDots() {
+      const index = Math.round(projectTrack.scrollLeft / getSlideWidth());
+      document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    nextProject.addEventListener('click', () => {
+      projectTrack.scrollBy({ left: getSlideWidth(), behavior: 'smooth' });
+    });
+
+    prevProject.addEventListener('click', () => {
+      projectTrack.scrollBy({ left: -getSlideWidth(), behavior: 'smooth' });
+    });
+
+    projectTrack.addEventListener('scroll', updateDots);
+    window.addEventListener('resize', updateDots);
+    createDots();
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Pesan berhasil disiapkan. Hubungkan form ke backend agar bisa mengirim email asli.');
+    });
+  
+    // INTRO VIDEO CONTROL
+    const intro = document.getElementById('intro');
+    const introVideo = document.getElementById('introVideo');
+    const skipIntro = document.getElementById('skipIntro');
+
+    function closeIntro() {
+      intro.style.opacity = '0';
+      intro.style.transition = '.6s';
+      setTimeout(() => intro.style.display = 'none', 600);
+    }
+
+    introVideo.addEventListener('ended', closeIntro);
+    skipIntro.addEventListener('click', closeIntro);
+
+  </script>
+</body>
+</html>
